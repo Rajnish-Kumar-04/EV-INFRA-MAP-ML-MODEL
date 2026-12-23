@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+logs/
+.ipynb_checkpoints/
+.DS_Store
+# live-fetch caches (re-created on demand)
+data/raw/chargers/osm_overpass_cache.json
+data/raw/chargers/ocm_cache.json

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Estimator{% endblock %}
+{% block body %}
+<main class="page">
+  <h1>Charger requirement estimator</h1>
+  <p class="muted">Pick a place and a year. Move the ratio to see how the answer changes - it updates as you drag.</p>
+  <div class="est">
+    <form class="panel" id="est-form" onsubmit="return false">
+      <div class="field"><label for="e-state">State</label>
+        <select id="e-state"><option>Maharashtra</option></select></div>
+      <div class="field"><label for="e-district">District</label>
+        <select id="e-district"><option value="All">All districts</option>
+          {% for d in district_names %}<option>{{ d }}</option>{% endfor %}</select></div>
+      <div class="field"><label for="e-year">Year: <span id="e-year-v">{{ a.target_year }}</span></label>
+        <input id="e-year" type="range" min="{{ years[0] }}" max="{{ years[-1] }}" step="1" value="{{ a.target_year }}"></div>
+      <div class="field"><label for="e-scen">Growth scenario</label>
+        <select id="e-scen"><option value="low">Low (0.8 x CAGR)</option><option value="base" selected>Base</option><option value="high">High (1.2 x CAGR)</option></select></div>
+      <div class="field"><label for="e-ratio">Weighted EVs per public charger: <span class="ratio-value" id="e-ratio-v">{{ m2.evs_per_public_charger }}</span></label>
+        <input id="e-ratio" type="range" min="{{ a.slider_min }}" max="{{ a.slider_max }}" step="1" value="{{ m2.evs_per_public_charger }}">
+        <p class="small muted">Lower = more generous network. Weights: 2W {{ m2.two_wheeler_weight }}, 3W {{ m2.three_wheeler_weight }}, 4W {{ m2.four_wheeler_weight }}, commercial {{ m2.commercial_weight }}.</p></div>
+      <label class="check"><input type="checkbox" id="e-synth" checked> Count synthetic estimates as existing chargers</label>
+    </form>
+
+    <section aria-live="polite">
+      <p class="muted" id="r-scope">-</p>
+      <div class="big-answer" id="r-gap">-</div>
+      <p>more charging points needed (<span id="r-req">-</span> required, <span id="r-exist">-</span> exist today).</p>
+      <div class="bar" role="img" aria-label="Share of new chargers that are AC versus DC">
+        <div id="b-ac" style="background:var(--c1)"></div><div id="b-dc" style="background:var(--tier1)"></div></div>
+      <p class="small"><span class="swatch sq" style="display:inline-block;background:var(--c1)"></span> AC <b id="r-ac">-</b>
+        &nbsp; <span class="swatch sq" style="display:inline-block;background:var(--tier1)"></span> DC fast <b id="r-dc">-</b></p>
+      <dl class="est-rows panel">
+        <dt>EVs in that year</dt><dd id="r-evs">-</dd>
+        <dt>2W / 3W / 4W / commercial</dt><dd id="r-cls">-</dd>
+        <dt>Weighted EVs</dt><dd id="r-w">-</dd>
+        <dt>DC chargers for highway gaps (&gt;25 km)</dt><dd id="r-corr">-</dd>
+        <dt>Existing stations</dt><dd id="r-st">-</dd>
+        <dt>Existing coverage of the requirement</dt><dd id="r-cov">-</dd>
+      </dl>
+      <p id="r-expl" class="small"></p>
+    </section>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/estimator.js') }}"></script>{% endblock %}

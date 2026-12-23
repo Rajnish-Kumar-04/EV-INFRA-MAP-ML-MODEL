@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Methodology{% endblock %}
+{% block body %}
+<main class="page">
+  <p class="small"><a href="{{ url_for('docs', name='methodology.pdf') }}">Download methodology (PDF)</a> &nbsp;
+    <a href="{{ url_for('docs', name='roadmap.pdf') }}">Download scalability roadmap (PDF)</a> &nbsp;
+    <a href="{{ url_for('docs', name='data_audit_report.md') }}">Data audit report</a> &nbsp;
+    <a href="{{ url_for('api_metrics') }}">Raw metrics (JSON)</a></p>
+  <article class="prose">{{ body|safe }}</article>
+</main>
+{% endblock %}

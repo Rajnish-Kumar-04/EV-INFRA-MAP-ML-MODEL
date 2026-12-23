@@ -1,0 +1,272 @@
+{
+  "run_at": "2026-12-09T19:00:06",
+  "data": {
+    "chargers_total": 3842,
+    "chargers_verified": 174,
+    "chargers_synthetic": 3668,
+    "candidate_sites_used": 5091,
+    "districts": 36,
+    "include_synthetic_in_analysis": true,
+    "live_fetch": {
+      "osm": "live: 0 points",
+      "ocm": "unavailable (HTTPError)"
+    },
+    "priority_score_linear_r2": 0.99
+  },
+  "m1_demand_forecast": {
+    "algorithm": "logistic_growth",
+    "methods_used": [
+      "logistic"
+    ],
+    "hyperparameters": {
+      "growth_rate_source": "ev_cagr_pct",
+      "saturation_share_of_vehicles": 0.3,
+      "vehicles_per_capita": 0.32,
+      "base_year": 2025,
+      "scenarios": {
+        "low": 0.8,
+        "base": 1.0,
+        "high": 1.2
+      },
+      "horizon_years": 5
+    },
+    "state_ev_total": {
+      "2025_base": 1037440.0,
+      "2025_high": 1037440.0,
+      "2025_low": 1037440.0,
+      "2030_base": 6277099.0,
+      "2030_high": 7584386.0,
+      "2030_low": 4889127.0
+    }
+  },
+  "m2_charger_requirement": {
+    "algorithm": "rule_based",
+    "hyperparameters": {
+      "evs_per_public_charger": 20,
+      "two_wheeler_weight": 0.3,
+      "three_wheeler_weight": 0.6,
+      "four_wheeler_weight": 1.0,
+      "commercial_weight": 1.5,
+      "highway_max_gap_km": 25,
+      "highway_on_road_tolerance_km": 4,
+      "dc_share_by_class": {
+        "two_wheeler": 0.0,
+        "three_wheeler": 0.1,
+        "four_wheeler": 0.35,
+        "commercial": 0.8
+      }
+    },
+    "state_required_2030": 158169,
+    "state_required_dc_2030": 35459,
+    "state_existing_points": 9893,
+    "state_gap_2030": 148276,
+    "state_gap_verified_only": 157714,
+    "corridor_gap_segments": 38,
+    "corridor_dc_needed": 67
+  },
+  "m3_site_ranker": {
+    "algorithm": "LGBMRegressor",
+    "hyperparameters": {
+      "n_estimators": 400,
+      "learning_rate": 0.05,
+      "num_leaves": 31,
+      "max_depth": 6,
+      "min_child_samples": 30,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 1.0,
+      "verbose": -1
+    },
+    "target": "site_deployment_priority_score",
+    "n_train": 8281,
+    "validation": "GroupKFold",
+    "n_splits": 5,
+    "cv_mean": {
+      "rmse": 0.1206,
+      "mae": 0.1138,
+      "r2": -2.8811,
+      "spearman": 0.8748
+    },
+    "cv_std": {
+      "rmse": 0.1296,
+      "mae": 0.131,
+      "r2": 6.7209,
+      "spearman": 0.2002
+    },
+    "pooled_oof": {
+      "rmse": 0.1768,
+      "mae": 0.1137,
+      "r2": 0.319,
+      "spearman": 0.7712
+    },
+    "folds": [
+      {
+        "rmse": 0.3731,
+        "mae": 0.3708,
+        "r2": -16.277,
+        "spearman": 0.9904,
+        "held_out_districts": [
+          "Parbhani",
+          "Pune"
+        ]
+      },
+      {
+        "rmse": 0.044,
+        "mae": 0.0415,
+        "r2": 0.6037,
+        "spearman": 0.9697,
+        "held_out_districts": [
+          "Gadchiroli",
+          "Hingoli",
+          "Mumbai Suburban",
+          "Nanded",
+          "Nandurbar",
+          "Sindhudurg"
+        ]
+      },
+      {
+        "rmse": 0.1131,
+        "mae": 0.0982,
+        "r2": -0.5818,
+        "spearman": 0.4748,
+        "held_out_districts": [
+          "Beed",
+          "Bhandara",
+          "Chandrapur",
+          "Dhule",
+          "Jalgaon",
+          "Latur",
+          "Thane",
+          "Wardha"
+        ]
+      },
+      {
+        "rmse": 0.0304,
+        "mae": 0.023,
+        "r2": 0.9325,
+        "spearman": 0.9748,
+        "held_out_districts": [
+          "Akola",
+          "Amravati",
+          "Dharashiv",
+          "Kolhapur",
+          "Mumbai City",
+          "Nashik",
+          "Palghar",
+          "Sangli",
+          "Solapur",
+          "Washim"
+        ]
+      },
+      {
+        "rmse": 0.0422,
+        "mae": 0.0357,
+        "r2": 0.9171,
+        "spearman": 0.964,
+        "held_out_districts": [
+          "Ahmednagar",
+          "Buldhana",
+          "Chhatrapati Sambhajinagar",
+          "Gondia",
+          "Jalna",
+          "Nagpur",
+          "Raigad",
+          "Ratnagiri",
+          "Satara",
+          "Yavatmal"
+        ]
+      }
+    ],
+    "explainability": "shap.TreeExplainer",
+    "global_importance": {
+      "district EV demand": 0.3932,
+      "traffic/activity": 0.1986,
+      "highway distance": 0.1474,
+      "grid readiness": 0.0865,
+      "EVs per charger (district)": 0.0499,
+      "EV growth (CAGR)": 0.0362,
+      "urban share": 0.0202,
+      "demand density": 0.02,
+      "installation cost": 0.0122,
+      "population density": 0.0113,
+      "land availability": 0.0108,
+      "substation distance": 0.0059,
+      "site type": 0.0044,
+      "chargers within 5 km": 0.0015,
+      "rated power": 0.0006,
+      "distance to nearest DC": 0.0005,
+      "distance to nearest charger": 0.0004,
+      "POI density": 0.0003,
+      "connectors": 0.0002
+    },
+    "share_of_importance_from_district_features": 0.531
+  },
+  "m4_district_typology": {
+    "algorithm": "KMeans",
+    "hyperparameters": {
+      "n_clusters": 3,
+      "n_init": 20,
+      "random_state": 42
+    },
+    "silhouette": 0.341,
+    "counts": {
+      "Adequate": 17,
+      "Moderate": 12,
+      "Critical": 7
+    },
+    "cluster_means": {
+      "Adequate": {
+        "evs_per_charger_district": 211.19,
+        "chargers_per_100k_pop": 2.92,
+        "demand_density": 0.64,
+        "gap_score": 27.04
+      },
+      "Critical": {
+        "evs_per_charger_district": 287.41,
+        "chargers_per_100k_pop": 4.43,
+        "demand_density": 32.4,
+        "gap_score": 71.99
+      },
+      "Moderate": {
+        "evs_per_charger_district": 302.43,
+        "chargers_per_100k_pop": 2.08,
+        "demand_density": 0.8,
+        "gap_score": 56.98
+      }
+    }
+  },
+  "m5_location_optimizer": {
+    "algorithm": "greedy_max_coverage",
+    "hyperparameters": {
+      "coverage_radius_km": 5,
+      "new_sites_budget": 300,
+      "min_spacing_km": 2,
+      "demand_weight": "weighted_ev_demand",
+      "suitability_weight": "m3_score",
+      "exclude_if_existing_within_km": 1,
+      "equity_floor_sites_per_district": 1,
+      "tiers": {
+        "tier1": 100,
+        "tier2": 100,
+        "tier3": 100
+      }
+    },
+    "coverage_decay": 0.5,
+    "sites_selected": 300,
+    "candidates_eligible": 4745,
+    "unmet_demand_absorbed_share": 0.724,
+    "demand_within_5km_of_charger_before": 0.943,
+    "demand_within_5km_of_verified_charger_before": 0.38,
+    "demand_within_5km_of_verified_or_new_after": 0.838,
+    "demand_within_5km_of_charger_after": 0.946,
+    "districts_with_new_sites": 36,
+    "equity_floor_sites": 36,
+    "share_of_m5_sites_also_dataset_tier1": 0.12,
+    "m5_sites_by_tier": {
+      "Tier 1": 100,
+      "Tier 2": 100,
+      "Tier 3": 100
+    }
+  }
+}

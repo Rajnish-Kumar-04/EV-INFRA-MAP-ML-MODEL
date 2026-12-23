@@ -1,0 +1,2 @@
+district,population,urban_population_share,source,note
+Mumbai Suburban,9356962,100.0,Census of India 2011 (district total population),"EV registrations, CAGR, vehicle-class split and GDP are NOT in the hackathon dataset; they are imputed in data_cleaning.py from Mumbai City per-capita ratios and flagged data_origin='imputed'"

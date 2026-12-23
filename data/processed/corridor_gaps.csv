@@ -1,0 +1,16 @@
+corridor_id,corridor_name,length_km,km_within_reach_of_dc,km_in_gaps,share_in_gaps,dc_chargers_needed
+NH160,Mumbai-Nashik-Dhule (NH160 / NH52),319.2,116,120.9,0.379,4
+NH166,Ratnagiri-Kolhapur-Sangli-Solapur (NH166),321.7,88,194.1,0.603,6
+NH361,Solapur-Latur-Nanded (NH361 / NH52),226.2,62,151.0,0.668,5
+NH44,Nagpur-Hinganghat-Pandharkawada (NH44),171.8,71,88.8,0.517,3
+NH48N,Mumbai-Ahmedabad (NH48 north),99.8,47,39.9,0.4,1
+NH48S,Mumbai-Pune-Kolhapur (NH48 / Expressway),351.3,274,0.0,0.0,0
+NH52B,Chh. Sambhajinagar-Beed-Latur,218.0,35,187.3,0.859,6
+NH53E,Nagpur-Bhandara-Deori (NH53 east),134.5,47,38.6,0.287,1
+NH53W,Nagpur-Amravati-Akola-Dhule (NH53),465.5,145,280.3,0.602,10
+NH60,Pune-Nashik (NH60),189.7,84,85.7,0.452,2
+NH65,Pune-Solapur (NH65),318.5,87,214.6,0.674,7
+NH66,Mumbai-Goa (NH66),374.8,90,225.0,0.6,8
+NH930,Nagpur-Chandrapur,87.0,26,36.6,0.421,1
+PNA,Pune-Ahmednagar-Chh. Sambhajinagar,223.9,83,91.1,0.407,3
+SAM,Samruddhi Mahamarg (Mumbai-Nagpur Expressway),658.1,217,324.3,0.493,10

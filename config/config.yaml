@@ -1,0 +1,74 @@
+# Project-level settings: paths, geography, target ratios, radius, budget.
+# Model hyperparameters live in config/model.yaml.
+
+project:
+  name: EV Infra Map India - Maharashtra demo
+  state: Maharashtra
+  random_seed: 42
+
+paths:
+  raw_dataset: data/raw/chargers/maharashtra_ev_hybrid_analytics_dataset.csv
+  raw_boundaries_main: data/raw/boundaries/maharashtra_districts_udit001.geojson
+  raw_boundaries_mumbai: data/raw/boundaries/census2011_mumbai_city_suburban.geojson
+  raw_missing_district: data/raw/demographics/missing_district_mumbai_suburban.csv
+  raw_corridors: data/raw/roads/corridor_waypoints.csv
+  raw_official_counts: data/raw/context/official_counts.csv
+  raw_vahan_dir: data/raw/vahan
+  raw_chargers_dir: data/raw/chargers
+  interim_dir: data/interim
+  processed_dir: data/processed
+  artifacts_dir: artifacts
+  static_geo_dir: static/geo
+  docs_dir: docs
+
+geography:
+  bbox: {min_lat: 15.6, max_lat: 22.1, min_lon: 72.6, max_lon: 80.95}
+  district_name_map:            # boundary-file names -> dataset names
+    Aurangabad: Chhatrapati Sambhajinagar
+    Osmanabad: Dharashiv
+    Mumbai: Mumbai City
+  simplify_tolerance_deg: 0.004 # for the web map geojson
+
+cleaning:
+  dedup_radius_m: 50
+  max_candidates_per_district: 400   # balance Mumbai/Pune/Thane dominance
+  existing_status_values: ["Operational", "Partly Operational (Mixed)"]
+
+enrichment:
+  fetch_live: true                    # try OpenChargeMap + OSM Overpass
+  timeout_s: 25
+  ocm_api_key_env: OCM_API_KEY        # OpenChargeMap needs a free key (set env var)
+  overpass_url: https://overpass-api.de/api/interpreter
+  ocm_url: https://api.openchargemap.io/v3/poi/
+  sparse_target: official             # fill up to official count from data/raw/context/official_counts.csv
+  sparse_fraction_threshold: 0.5      # synthesise only if verified < 50% of official count
+  synthetic_jitter_m: [200, 900]
+  synthetic_allocation_weights: {ev_registrations: 0.5, urban_population: 0.3, highway_km: 0.2}
+  include_synthetic_in_analysis: true # gap analysis uses verified + synthetic (toggle in UI shows both)
+
+confidence:                           # confidence_score rules (0-1)
+  single_source: 0.6
+  multi_source_bonus: 0.2
+  recent_years: 2
+  recent_bonus: 0.15
+  stale_years: 5
+  stale_penalty: 0.15
+  live_fetch: 0.7
+  candidate: 0.5
+  synthetic: 0.25
+
+analysis:
+  target_year: 2030
+  default_evs_per_charger: 20         # estimator default (what-if slider range below)
+  slider_min: 5
+  slider_max: 60
+  coverage_radius_km: 5
+  poi_radius_km: 1
+  demand_grid_deg: 0.025              # ~2.7 km cells for the Jinan-style demand-gap surface
+  priority_labels: [Critical, Moderate, Adequate]
+
+app:
+  host: 127.0.0.1
+  port: 5000
+  debug: false
+  upload_max_mb: 20

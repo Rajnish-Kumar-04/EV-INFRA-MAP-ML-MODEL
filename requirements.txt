@@ -1,0 +1,16 @@
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+scipy>=1.10
+lightgbm>=4.0
+shap>=0.44
+matplotlib>=3.7
+shapely>=2.0
+PyYAML>=6.0
+requests>=2.31
+Flask>=3.0
+Markdown>=3.5
+# optional: PDFs of the docs (python -m src.utils.make_docs) and notebooks
+# playwright>=1.40   (then: playwright install chromium)
+# jupyter
+-e .

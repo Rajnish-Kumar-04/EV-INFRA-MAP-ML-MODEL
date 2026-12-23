@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Map{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/markercluster/MarkerCluster.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/markercluster/MarkerCluster.Default.css') }}">
+{% endblock %}
+{% block body %}
+<div class="map-shell">
+  <aside class="rail" aria-label="Map controls">
+    <h2>Layers</h2>
+    <div class="field">
+      <label for="district">District</label>
+      <select id="district">
+        <option value="All">All of Maharashtra</option>
+        {% for d in district_names %}<option>{{ d }}</option>{% endfor %}
+      </select>
+    </div>
+
+    <fieldset>
+      <legend>Chargers</legend>
+      <label class="layer"><input type="checkbox" data-layer="verified" checked><span class="swatch" style="background:var(--charge)"></span>Existing - verified</label>
+      <label class="layer"><input type="checkbox" data-layer="synthetic"><span class="swatch" style="background:var(--charge-soft)"></span>Existing - synthetic estimate</label>
+      <label class="layer"><input type="checkbox" data-layer="coverage"><span class="swatch" style="background:transparent;border:2px solid var(--charge)"></span>5 km coverage circles</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Proposed new sites</legend>
+      <label class="layer"><input type="checkbox" data-layer="Tier 1" checked><span class="swatch" style="background:var(--tier1)"></span>Tier 1 (rank 1-100)</label>
+      <label class="layer"><input type="checkbox" data-layer="Tier 2" checked><span class="swatch" style="background:var(--tier2)"></span>Tier 2 (rank 101-200)</label>
+      <label class="layer"><input type="checkbox" data-layer="Tier 3" checked><span class="swatch" style="background:var(--tier3)"></span>Tier 3 (rank 201-300)</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Need and gaps</legend>
+      <label class="layer"><input type="radio" name="surface" value="districts" checked><span class="swatch sq" style="background:var(--c4)"></span>District gap score</label>
+      <label class="layer"><input type="radio" name="surface" value="grid"><span class="swatch sq" style="background:var(--c5)"></span>Unmet demand grid (2.7 km)</label>
+      <label class="layer"><input type="radio" name="surface" value="none"><span class="swatch sq" style="background:#fff"></span>No shading</label>
+      <label class="layer"><input type="checkbox" data-layer="heat"><span class="swatch sq" style="background:linear-gradient(90deg,#2f5d9e,#fbf3b9,#d7301f)"></span>EV demand heatmap</label>
+      <label class="layer"><input type="checkbox" data-layer="highways" checked><span class="swatch line" style="background:#6b7a88"></span>Highway corridors</label>
+      <label class="layer"><input type="checkbox" data-layer="hwgaps" checked><span class="swatch line" style="background:var(--tier1)"></span>Stretches &gt;25 km without DC</label>
+    </fieldset>
+
+    <fieldset>
+      <legend id="scale-title">Gap score (0-100)</legend>
+      <div class="legend-scale" id="scale"></div>
+    </fieldset>
+
+    <div class="district-card" id="district-card"><p class="muted">Click a district to see its numbers.</p></div>
+  </aside>
+  <div id="map" aria-label="Interactive map of Maharashtra EV charging"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/markercluster/leaflet.markercluster.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/leaflet-heat.js') }}"></script>
+<script>
+  window.GEO = {
+    districts: "{{ url_for('static', filename='geo/districts.geojson') }}",
+    highways: "{{ url_for('static', filename='geo/highways.geojson') }}",
+    gaps: "{{ url_for('static', filename='geo/highway_gaps.geojson') }}",
+    grid: "{{ url_for('static', filename='geo/demand_grid.geojson') }}",
+  };
+</script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+{% endblock %}

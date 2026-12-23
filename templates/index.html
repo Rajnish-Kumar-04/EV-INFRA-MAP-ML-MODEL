@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block body %}
+<main class="page">
+  <section class="hero">
+    <div>
+      <h1>Maharashtra has {{ "{:,}".format(s.chargers_verified) }} verified public chargers on record. By 2030 it needs about {{ "{:,.1f}".format(s.required_2030/1e5) }} lakh charging points.</h1>
+      <p class="lede">This platform joins charger records from OpenChargeMap and OpenStreetMap with district EV registrations,
+        finds where people are left without charging, forecasts demand to 2030 and proposes {{ s.new_sites }} new sites
+        - each one with the reasons it was picked.</p>
+      <div class="figures">
+        <div><b>{{ "{:,.1f}".format(s.evs_today/1e5) }} lakh</b><span>EVs registered today</span></div>
+        <div><b>{{ "{:,.1f}".format(s.ev_2030_base/1e5) }} lakh</b><span>EVs by 2030 (base case)</span></div>
+        <div><b>{{ s.critical_districts }} of 36</b><span>districts critical</span></div>
+        <div><b>{{ (s.coverage_verified_before*100)|round|int }}% → {{ (s.coverage_verified_after*100)|round|int }}%</b><span>demand within 5 km of a verified charger, before vs after the {{ s.new_sites }} new sites</span></div>
+      </div>
+      <a class="btn" href="{{ url_for('map_page') }}">Open the map</a>
+    </div>
+    <div id="hero-map" class="hero-map" role="img" aria-label="Maharashtra districts coloured by charging gap score"></div>
+  </section>
+
+  <nav class="doors" aria-label="Sections">
+    <a href="{{ url_for('map_page') }}"><h3>Map</h3><p>Existing chargers, gaps, highway stretches and proposed sites.</p></a>
+    <a href="{{ url_for('dashboard') }}"><h3>Dashboard</h3><p>District rankings, growth scenarios and model checks.</p></a>
+    <a href="{{ url_for('estimator') }}"><h3>Estimator</h3><p>How many AC and DC chargers a district needs, for any year.</p></a>
+    <a href="{{ url_for('methodology') }}"><h3>Methodology</h3><p>Sources, assumptions, synthetic data and limitations.</p></a>
+  </nav>
+
+  <section class="split">
+    <div class="panel">
+      <h2>About the charger numbers</h2>
+      <p>The source dataset lists {{ "{:,}".format(s.chargers_verified) }} operating stations, about
+        {{ (s.chargers_verified/ (s.chargers_verified + s.chargers_synthetic) * 100)|round(1) }}% of the
+        {{ "{:,}".format(s.chargers_verified + s.chargers_synthetic) }} public stations the Government of India reported for
+        Maharashtra in March 2025. To avoid overstating the gap, {{ "{:,}".format(s.chargers_synthetic) }} estimated stations
+        were added and labelled <em>synthetic</em>. They appear in pale green on the map and can be switched off everywhere.</p>
+      <p class="notice small">Synthetic stations are estimates of where unrecorded chargers probably are. They are never shown as
+        real stations and the dashboard reports every figure both with and without them.</p>
+    </div>
+    <div class="panel" id="upload">
+      <h2>Add data</h2>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+      {% endwith %}
+      <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+        <div class="field">
+          <label for="kind">What are you uploading?</label>
+          <select id="kind" name="kind">
+            <option value="vahan">Monthly VAHAN registrations (district, month, ev_registrations)</option>
+            <option value="chargers">Verified chargers (station_name, latitude, longitude, charger_type)</option>
+          </select>
+        </div>
+        <div class="field"><label for="file">CSV file</label><input id="file" type="file" name="file" accept=".csv" required></div>
+        <button type="submit">Upload and rebuild</button>
+        <p class="small muted">Rebuilding takes about 20 seconds. With 24+ months of VAHAN data per district the forecast switches
+          from logistic growth to a gradient-boosting model automatically.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>Techfest IIT Bombay - EV Infra Map India (MHI + ICAT) - Maharashtra demo. Built with AI assistance (Claude); see Methodology for sources and disclosure.</footer>
+{% endblock %}
+{% block scripts %}
+<script>
+  const hm = L.map("hero-map", {zoomControl: false, attributionControl: false, dragging: false,
+    scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false});
+  Promise.all([fetch("{{ url_for('static', filename='geo/districts.geojson') }}").then(r => r.json()),
+               fetch("/api/districts").then(r => r.json())]).then(([gj, rows]) => {
+    const by = Object.fromEntries(rows.map(r => [r.district, r]));
+    const lyr = L.geoJSON(gj, {style: f => ({color: "#fff", weight: 1, fillOpacity: .95,
+      fillColor: gapColor(by[f.properties.district]?.gap_score)})}).addTo(hm);
+    hm.fitBounds(lyr.getBounds(), {padding: [8, 8]});
+  });
+</script>
+{% endblock %}

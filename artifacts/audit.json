@@ -1,0 +1,100 @@
+{
+  "rows": 10515,
+  "columns": 35,
+  "missing_values_total": 0,
+  "duplicate_station_id": 0,
+  "exact_duplicate_coordinates": 18,
+  "outside_state_bbox": 0,
+  "operational_status_counts": {
+    "Planned / Candidate (Public Transit Stop)": 4085,
+    "Planned / Candidate (Commercial Bank Hub)": 1935,
+    "Planned / Candidate (PM E-DRIVE Fuel Outlet Retrofit)": 1128,
+    "Planned / Candidate (Railway Station Hub)": 918,
+    "Planned / Candidate (Hospitality Destination Hub)": 909,
+    "Planned / Candidate (Retail Supermarket Hub)": 649,
+    "Planned / Candidate (Bus Terminal Hub)": 216,
+    "Planned / Candidate (Municipal Parking Hub)": 215,
+    "Operational": 180,
+    "Planned / Candidate (Commercial Mall Hub)": 83,
+    "Planned / Candidate (Commercial Retail Hub)": 78,
+    "Planned / Candidate (Railway Halt Hub)": 57,
+    "Planned / Candidate (Ferry Terminal Hub)": 57,
+    "Planned / Candidate (Airport EV Hub)": 3,
+    "Partly Operational (Mixed)": 1,
+    "Private Access": 1
+  },
+  "existing_rows": 181,
+  "candidate_rows": 10334,
+  "districts_in_dataset": 35,
+  "districts_expected": 36,
+  "missing_districts": [
+    "Mumbai Suburban"
+  ],
+  "mumbai_city_rows_inside_mumbai_suburban_polygon": 2026,
+  "district_label_differs_from_polygon": 2028,
+  "rows_per_district_top5": {
+    "Mumbai City": 2834,
+    "Pune": 2212,
+    "Thane": 1572,
+    "Nagpur": 447,
+    "Raigad": 350
+  },
+  "top3_share_of_candidates": 0.631,
+  "existing_per_district": {
+    "Pune": 77,
+    "Satara": 19,
+    "Kolhapur": 18,
+    "Raigad": 12,
+    "Mumbai City": 11,
+    "Sangli": 8,
+    "Ahmednagar": 5,
+    "Chandrapur": 5,
+    "Thane": 5,
+    "Solapur": 4,
+    "Chhatrapati Sambhajinagar": 3,
+    "Nashik": 3,
+    "Nagpur": 2,
+    "Sindhudurg": 2,
+    "Wardha": 2,
+    "Amravati": 1,
+    "Bhandara": 1,
+    "Dhule": 1,
+    "Palghar": 1,
+    "Ratnagiri": 1
+  },
+  "district_columns_vary_within_district": 0,
+  "weighted_ev_demand_implied_weights_2w_3w_4w_com": [
+    0.2,
+    0.2,
+    1.0,
+    2.5
+  ],
+  "priority_score_linear_r2": 0.99,
+  "priority_score_top_correlations": {
+    "est_district_4w_evs": 0.901,
+    "weighted_ev_demand": 0.899,
+    "est_district_commercial_evs": 0.899,
+    "total_district_ev_registrations": 0.898,
+    "est_district_2w_evs": 0.898
+  },
+  "priority_score_existing_rows_all_zero": true,
+  "charger_type_values": {
+    "AC / DC Fast": 4200,
+    "AC": 3634,
+    "DC Fast": 2463,
+    "DC Fast / AC": 215,
+    "AC; DC Fast": 3
+  },
+  "source_names": {
+    "OpenStreetMap; Geofabrik Western Zone; MoP / PM E-DRIVE Candidate Site": 10333,
+    "OpenStreetMap": 102,
+    "OpenChargeMap": 75,
+    "OpenChargeMap; OpenStreetMap": 5
+  },
+  "last_verified_range": [
+    "2013-03-18",
+    "2026-09-20"
+  ],
+  "official_public_stations_mh": 3842,
+  "verified_share_of_official": 0.047
+}

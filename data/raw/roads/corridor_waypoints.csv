@@ -1,0 +1,118 @@
+corridor_id,corridor_name,seq,place,lat,lon
+NH48S,Mumbai-Pune-Kolhapur (NH48 / Expressway),1,Mumbai (Sion),19.040,72.863
+NH48S,Mumbai-Pune-Kolhapur (NH48 / Expressway),2,Panvel,18.990,73.117
+NH48S,Mumbai-Pune-Kolhapur (NH48 / Expressway),3,Khalapur,18.830,73.280
+NH48S,Mumbai-Pune-Kolhapur (NH48 / Expressway),4,Lonavala,18.750,73.405
+NH48S,Mumbai-Pune-Kolhapur (NH48 / Expressway),5,Talegaon,18.735,73.675
+NH48S,Mumbai-Pune-Kolhapur (NH48 / Expressway),6,Pune,18.520,73.856
+NH48S,Mumbai-Pune-Kolhapur (NH48 / Expressway),7,Shirwal,18.150,73.975
+NH48S,Mumbai-Pune-Kolhapur (NH48 / Expressway),8,Satara,17.680,74.018
+NH48S,Mumbai-Pune-Kolhapur (NH48 / Expressway),9,Karad,17.289,74.181
+NH48S,Mumbai-Pune-Kolhapur (NH48 / Expressway),10,Peth Naka,17.060,74.250
+NH48S,Mumbai-Pune-Kolhapur (NH48 / Expressway),11,Kolhapur,16.705,74.243
+NH48S,Mumbai-Pune-Kolhapur (NH48 / Expressway),12,Kagal,16.577,74.315
+NH48N,Mumbai-Ahmedabad (NH48 north),1,Dahisar,19.250,72.860
+NH48N,Mumbai-Ahmedabad (NH48 north),2,Ghodbunder,19.300,72.900
+NH48N,Mumbai-Ahmedabad (NH48 north),3,Virar East,19.460,72.880
+NH48N,Mumbai-Ahmedabad (NH48 north),4,Manor,19.720,72.910
+NH48N,Mumbai-Ahmedabad (NH48 north),5,Charoti,19.890,72.940
+NH48N,Mumbai-Ahmedabad (NH48 north),6,Talasari,20.130,72.930
+NH160,Mumbai-Nashik-Dhule (NH160 / NH52),1,Thane,19.218,72.978
+NH160,Mumbai-Nashik-Dhule (NH160 / NH52),2,Bhiwandi,19.296,73.063
+NH160,Mumbai-Nashik-Dhule (NH160 / NH52),3,Shahapur,19.450,73.330
+NH160,Mumbai-Nashik-Dhule (NH160 / NH52),4,Igatpuri,19.695,73.560
+NH160,Mumbai-Nashik-Dhule (NH160 / NH52),5,Nashik,19.997,73.790
+NH160,Mumbai-Nashik-Dhule (NH160 / NH52),6,Chandwad,20.330,74.250
+NH160,Mumbai-Nashik-Dhule (NH160 / NH52),7,Malegaon,20.550,74.530
+NH160,Mumbai-Nashik-Dhule (NH160 / NH52),8,Dhule,20.900,74.770
+NH160,Mumbai-Nashik-Dhule (NH160 / NH52),9,Shirpur,21.350,74.880
+SAM,Samruddhi Mahamarg (Mumbai-Nagpur Expressway),1,Shahapur,19.450,73.330
+SAM,Samruddhi Mahamarg (Mumbai-Nagpur Expressway),2,Igatpuri,19.695,73.560
+SAM,Samruddhi Mahamarg (Mumbai-Nagpur Expressway),3,Sinnar,19.850,74.000
+SAM,Samruddhi Mahamarg (Mumbai-Nagpur Expressway),4,Shirdi,19.770,74.480
+SAM,Samruddhi Mahamarg (Mumbai-Nagpur Expressway),5,Vaijapur,19.920,74.730
+SAM,Samruddhi Mahamarg (Mumbai-Nagpur Expressway),6,Chh. Sambhajinagar,19.880,75.340
+SAM,Samruddhi Mahamarg (Mumbai-Nagpur Expressway),7,Jalna,19.840,75.880
+SAM,Samruddhi Mahamarg (Mumbai-Nagpur Expressway),8,Mehkar,20.150,76.570
+SAM,Samruddhi Mahamarg (Mumbai-Nagpur Expressway),9,Malegaon Jahangir (Washim),20.300,77.150
+SAM,Samruddhi Mahamarg (Mumbai-Nagpur Expressway),10,Karanja,20.480,77.490
+SAM,Samruddhi Mahamarg (Mumbai-Nagpur Expressway),11,Dhamangaon,20.750,78.000
+SAM,Samruddhi Mahamarg (Mumbai-Nagpur Expressway),12,Selu (Wardha),20.850,78.700
+SAM,Samruddhi Mahamarg (Mumbai-Nagpur Expressway),13,Nagpur,21.146,79.088
+PNA,Pune-Ahmednagar-Chh. Sambhajinagar,1,Pune,18.520,73.856
+PNA,Pune-Ahmednagar-Chh. Sambhajinagar,2,Wagholi,18.580,73.980
+PNA,Pune-Ahmednagar-Chh. Sambhajinagar,3,Shirur,18.830,74.370
+PNA,Pune-Ahmednagar-Chh. Sambhajinagar,4,Ahmednagar,19.095,74.740
+PNA,Pune-Ahmednagar-Chh. Sambhajinagar,5,Newasa Phata,19.550,74.930
+PNA,Pune-Ahmednagar-Chh. Sambhajinagar,6,Chh. Sambhajinagar,19.880,75.340
+NH65,Pune-Solapur (NH65),1,Pune,18.520,73.856
+NH65,Pune-Solapur (NH65),2,Yavat,18.470,74.280
+NH65,Pune-Solapur (NH65),3,Indapur,18.120,75.020
+NH65,Pune-Solapur (NH65),4,Mohol,17.810,75.640
+NH65,Pune-Solapur (NH65),5,Solapur,17.660,75.910
+NH65,Pune-Solapur (NH65),6,Naldurg,17.820,76.290
+NH65,Pune-Solapur (NH65),7,Umarga,17.840,76.620
+NH66,Mumbai-Goa (NH66),1,Panvel,18.990,73.117
+NH66,Mumbai-Goa (NH66),2,Pen,18.740,73.100
+NH66,Mumbai-Goa (NH66),3,Kolad,18.420,73.240
+NH66,Mumbai-Goa (NH66),4,Mahad,18.080,73.420
+NH66,Mumbai-Goa (NH66),5,Khed,17.720,73.390
+NH66,Mumbai-Goa (NH66),6,Chiplun,17.530,73.520
+NH66,Mumbai-Goa (NH66),7,Hathkhamba,16.990,73.420
+NH66,Mumbai-Goa (NH66),8,Rajapur,16.650,73.520
+NH66,Mumbai-Goa (NH66),9,Kankavli,16.260,73.710
+NH66,Mumbai-Goa (NH66),10,Sawantwadi,15.900,73.820
+NH66,Mumbai-Goa (NH66),11,Banda,15.810,73.860
+NH53W,Nagpur-Amravati-Akola-Dhule (NH53),1,Nagpur,21.146,79.088
+NH53W,Nagpur-Amravati-Akola-Dhule (NH53),2,Kondhali,21.130,78.620
+NH53W,Nagpur-Amravati-Akola-Dhule (NH53),3,Talegaon (Wardha),21.050,78.200
+NH53W,Nagpur-Amravati-Akola-Dhule (NH53),4,Amravati,20.930,77.750
+NH53W,Nagpur-Amravati-Akola-Dhule (NH53),5,Murtizapur,20.730,77.370
+NH53W,Nagpur-Amravati-Akola-Dhule (NH53),6,Akola,20.700,77.000
+NH53W,Nagpur-Amravati-Akola-Dhule (NH53),7,Khamgaon,20.700,76.570
+NH53W,Nagpur-Amravati-Akola-Dhule (NH53),8,Malkapur,20.880,76.200
+NH53W,Nagpur-Amravati-Akola-Dhule (NH53),9,Jalgaon,21.000,75.560
+NH53W,Nagpur-Amravati-Akola-Dhule (NH53),10,Parola,20.880,75.120
+NH53W,Nagpur-Amravati-Akola-Dhule (NH53),11,Dhule,20.900,74.770
+NH53E,Nagpur-Bhandara-Deori (NH53 east),1,Nagpur,21.146,79.088
+NH53E,Nagpur-Bhandara-Deori (NH53 east),2,Mauda,21.160,79.390
+NH53E,Nagpur-Bhandara-Deori (NH53 east),3,Bhandara,21.170,79.650
+NH53E,Nagpur-Bhandara-Deori (NH53 east),4,Sakoli,21.080,79.980
+NH53E,Nagpur-Bhandara-Deori (NH53 east),5,Deori,21.080,80.370
+NH44,Nagpur-Hinganghat-Pandharkawada (NH44),1,Nagpur,21.146,79.088
+NH44,Nagpur-Hinganghat-Pandharkawada (NH44),2,Butibori,20.930,79.000
+NH44,Nagpur-Hinganghat-Pandharkawada (NH44),3,Jam,20.620,78.960
+NH44,Nagpur-Hinganghat-Pandharkawada (NH44),4,Hinganghat,20.550,78.840
+NH44,Nagpur-Hinganghat-Pandharkawada (NH44),5,Wadner,20.380,78.760
+NH44,Nagpur-Hinganghat-Pandharkawada (NH44),6,Pandharkawada,20.020,78.530
+NH44,Nagpur-Hinganghat-Pandharkawada (NH44),7,Kelapur border,19.760,78.480
+NH930,Nagpur-Chandrapur,1,Jam,20.620,78.960
+NH930,Nagpur-Chandrapur,2,Warora,20.230,79.000
+NH930,Nagpur-Chandrapur,3,Bhadravati,20.110,79.120
+NH930,Nagpur-Chandrapur,4,Chandrapur,19.960,79.300
+NH60,Pune-Nashik (NH60),1,Pune,18.520,73.856
+NH60,Pune-Nashik (NH60),2,Chakan,18.760,73.860
+NH60,Pune-Nashik (NH60),3,Manchar,19.000,73.940
+NH60,Pune-Nashik (NH60),4,Narayangaon,19.120,73.980
+NH60,Pune-Nashik (NH60),5,Sangamner,19.570,74.210
+NH60,Pune-Nashik (NH60),6,Sinnar,19.850,74.000
+NH60,Pune-Nashik (NH60),7,Nashik,19.997,73.790
+NH361,Solapur-Latur-Nanded (NH361 / NH52),1,Solapur,17.660,75.910
+NH361,Solapur-Latur-Nanded (NH361 / NH52),2,Tuljapur,18.010,76.070
+NH361,Solapur-Latur-Nanded (NH361 / NH52),3,Latur,18.400,76.560
+NH361,Solapur-Latur-Nanded (NH361 / NH52),4,Ahmedpur,18.700,76.940
+NH361,Solapur-Latur-Nanded (NH361 / NH52),5,Loha,18.950,77.130
+NH361,Solapur-Latur-Nanded (NH361 / NH52),6,Nanded,19.150,77.320
+NH52B,Chh. Sambhajinagar-Beed-Latur,1,Chh. Sambhajinagar,19.880,75.340
+NH52B,Chh. Sambhajinagar-Beed-Latur,2,Pachod,19.580,75.600
+NH52B,Chh. Sambhajinagar-Beed-Latur,3,Beed,18.990,75.760
+NH52B,Chh. Sambhajinagar-Beed-Latur,4,Manjlegaon,18.770,76.130
+NH52B,Chh. Sambhajinagar-Beed-Latur,5,Latur,18.400,76.560
+NH166,Ratnagiri-Kolhapur-Sangli-Solapur (NH166),1,Ratnagiri,16.990,73.310
+NH166,Ratnagiri-Kolhapur-Sangli-Solapur (NH166),2,Amba Ghat,16.970,73.810
+NH166,Ratnagiri-Kolhapur-Sangli-Solapur (NH166),3,Kolhapur,16.705,74.243
+NH166,Ratnagiri-Kolhapur-Sangli-Solapur (NH166),4,Sangli,16.855,74.580
+NH166,Ratnagiri-Kolhapur-Sangli-Solapur (NH166),5,Kavathe Mahankal,17.000,74.860
+NH166,Ratnagiri-Kolhapur-Sangli-Solapur (NH166),6,Sangola,17.440,75.190
+NH166,Ratnagiri-Kolhapur-Sangli-Solapur (NH166),7,Mangalvedha,17.510,75.460
+NH166,Ratnagiri-Kolhapur-Sangli-Solapur (NH166),8,Solapur,17.660,75.910

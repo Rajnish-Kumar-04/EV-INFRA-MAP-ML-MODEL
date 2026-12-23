@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}EV Infra Map{% endblock %} - Maharashtra</title>
+  <!-- all libraries are vendored in static/vendor so the demo works offline (only map tiles need internet) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('index') }}">EV Infra Map <span>Maharashtra</span></a>
+    <nav class="nav" aria-label="Main">
+      {% set ep = request.endpoint %}
+      <a href="{{ url_for('map_page') }}" class="{{ 'active' if ep=='map_page' }}">Map</a>
+      <a href="{{ url_for('dashboard') }}" class="{{ 'active' if ep=='dashboard' }}">Dashboard</a>
+      <a href="{{ url_for('estimator') }}" class="{{ 'active' if ep=='estimator' }}">Estimator</a>
+      <a href="{{ url_for('methodology') }}" class="{{ 'active' if ep=='methodology' }}">Methodology</a>
+    </nav>
+  </header>
+  {% block body %}{% endblock %}
+  <script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}"></script>
+  <script>
+    // shared helpers
+    const fmt = (n) => (n == null ? "-" : Number(n).toLocaleString("en-IN", {maximumFractionDigits: 0}));
+    const lakh = (n) => n >= 1e5 ? (n / 1e5).toFixed(1) + " lakh" : fmt(n);
+    const GAP_COLORS = ["#2f5d9e", "#a9b4c2", "#fbf3b9", "#f2a07b", "#d7301f"];
+    const gapColor = (s) => GAP_COLORS[Math.min(4, Math.floor((s ?? 0) / 20))];
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

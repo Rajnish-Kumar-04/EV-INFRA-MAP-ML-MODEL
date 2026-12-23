@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block body %}
+<main class="page">
+  <h1>Decision dashboard</h1>
+  <div class="toolbar">
+    <div class="field">
+      <label for="d-district">District</label>
+      <select id="d-district"><option value="All">All of Maharashtra</option>
+        {% for d in district_names %}<option>{{ d }}</option>{% endfor %}</select>
+    </div>
+    <label class="check"><input type="checkbox" id="d-synth" checked> Count synthetic estimates as chargers</label>
+  </div>
+
+  <section class="kpis" aria-live="polite">
+    <div class="kpi"><b id="k-evs">-</b><span>EVs registered</span></div>
+    <div class="kpi"><b id="k-ch">-</b><span id="k-ch-l">Public chargers</span></div>
+    <div class="kpi alert"><b id="k-epc">-</b><span>EVs per charger</span></div>
+    <div class="kpi alert"><b id="k-crit">-</b><span>Critical districts</span></div>
+    <div class="kpi"><b id="k-req">-</b><span>Charging points needed by 2030</span></div>
+    <div class="kpi alert"><b id="k-gap">-</b><span>Gap to close by 2030</span></div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel"><h2>EV growth to 2030</h2><p class="small muted">Logistic growth from each district's CAGR, saturating at 30% of vehicles.</p>
+      <div class="chart-box"><canvas id="c-growth"></canvas></div></div>
+    <div class="panel"><h2>Most underserved districts</h2><p class="small muted">Top 10 by gap score (0-100). Bar colour = priority level.</p>
+      <div class="chart-box"><canvas id="c-top"></canvas></div></div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel"><h2>Charger type mix</h2><p class="small muted" id="mix-note"></p>
+      <div class="chart-box"><canvas id="c-mix"></canvas></div></div>
+    <div class="panel"><h2>What 2030 needs vs what exists</h2><p class="small muted">Charging points, by priority level.</p>
+      <div class="chart-box"><canvas id="c-need"></canvas></div></div>
+  </section>
+
+  <section class="panel" style="margin-bottom:1.5rem">
+    <h2>All districts</h2>
+    <div class="table-wrap"><table id="t-districts">
+      <thead><tr><th>District</th><th>Priority</th><th class="num">Gap score</th><th class="num">EVs today</th>
+        <th class="num">EVs 2030</th><th class="num">Chargers (verified)</th><th class="num">EVs / charger</th>
+        <th class="num">Needed 2030</th><th class="num">Gap</th><th class="num">New sites</th></tr></thead>
+      <tbody></tbody></table></div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel model-card">
+      <h2>Model checks</h2>
+      {% set m3 = m.m3_site_ranker %}{% set m5 = m.m5_location_optimizer %}{% set m4 = m.m4_district_typology %}
+      <dl>
+        <dt>M1 forecast</dt><dd>{{ m.m1_demand_forecast.methods_used|join(', ') }}, scenarios 0.8 / 1.0 / 1.2 x growth</dd>
+        <dt>M2 requirement</dt><dd>{{ m.m2_charger_requirement.hyperparameters.evs_per_public_charger }} weighted EVs per charger + 25 km highway rule ({{ m.m2_charger_requirement.corridor_dc_needed }} DC on {{ m.m2_charger_requirement.corridor_gap_segments }} stretches)</dd>
+        <dt>M3 ranker</dt><dd>{{ m3.algorithm }}, GroupKFold by district ({{ m3.n_splits }} folds): Spearman {{ m3.cv_mean.spearman }}, R² {{ m3.cv_mean.r2 }}, RMSE {{ m3.cv_mean.rmse }}</dd>
+        <dt>M4 typology</dt><dd>KMeans k=3, silhouette {{ m4.silhouette }}</dd>
+        <dt>M5 optimiser</dt><dd>{{ m5.sites_selected }} sites; demand within 5 km of a verified charger {{ (m5.demand_within_5km_of_verified_charger_before*100)|round|int }}% → {{ (m5.demand_within_5km_of_verified_or_new_after*100)|round|int }}%</dd>
+        <dt>Target check</dt><dd>A linear formula reproduces the dataset's priority score with R² {{ m.data.priority_score_linear_r2 }}, so M3 mostly re-learns that formula. Only {{ (m5.share_of_m5_sites_also_dataset_tier1*100)|round|int }}% of the optimiser's sites carry the dataset's Tier 1 label.</dd>
+      </dl>
+      <p class="small muted">The negative held-out R² is expected: whole districts are hidden from training, and the score's level is set by district demand the model has never seen. Ranking within a district (Spearman) is what the ranker is used for.</p>
+    </div>
+    <div class="panel shap">
+      <h2>What drives the site ranker</h2>
+      <img src="{{ url_for('artifacts', name='shap.png') }}" alt="SHAP summary plot of the site ranker features" loading="lazy">
+    </div>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
